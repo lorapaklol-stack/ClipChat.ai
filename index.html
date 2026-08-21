@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipChat.ai — Медиаплан Meta Ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0D12;
+  --surface:#16161E;
+  --surface-alt:#1C1C27;
+  --border:#2A2A36;
+  --ink:#F3F1EA;
+  --ink-dim:#9A96AC;
+  --ink-faint:#615E72;
+  --coral:#FF5A3C;
+  --coral-dim:#7A2E20;
+  --violet:#8C7BFF;
+  --violet-dim:#332E5C;
+  --mint:#39D98A;
+  --mint-dim:#1E4A38;
+  --amber:#FFC246;
+  --amber-dim:#4A3A1A;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(140,123,255,0.14), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255,90,60,0.10), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.page{max-width:1180px;margin:0 auto;padding:0 24px 100px;}
+a{color:inherit;}
+
+/* topbar */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;border-bottom:1px solid var(--border);
+  margin-bottom:56px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:0.01em;}
+.brand-mark{
+  width:26px;height:26px;border-radius:7px;
+  background:linear-gradient(135deg,var(--coral),var(--violet));
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.brand-mark svg{width:14px;height:14px;}
+.brand-name{font-size:15px;}
+.brand-tag{color:var(--ink-dim);font-size:13px;}
+.topbar-right{font-size:13px;color:var(--ink-dim);}
+
+/* hero */
+.hero{padding:20px 0 48px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--coral);font-weight:600;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,90,60,0.18);}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;margin:0 0 18px;font-weight:600;letter-spacing:-0.01em;}
+.hero h1 em{font-style:normal;color:var(--coral);}
+.hero p.lead{font-size:17px;line-height:1.6;color:var(--ink-dim);max-width:620px;margin:0 0 36px;}
+
+/* scenario switcher */
+.switcher{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px;
+}
+.switch-btn{
+  appearance:none;border:1px solid var(--border);background:var(--surface);
+  color:var(--ink-dim);padding:13px 20px;border-radius:11px;
+  font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .22s ease;position:relative;
+}
+.switch-btn .amt{color:var(--ink);display:block;font-size:19px;margin-bottom:2px;}
+.switch-btn .lbl{font-family:'Inter',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:0.03em;text-transform:uppercase;color:var(--ink-faint);}
+.switch-btn:hover{border-color:var(--violet);transform:translateY(-1px);}
+.switch-btn.active{background:linear-gradient(160deg,var(--surface-alt),var(--surface));border-color:var(--coral);box-shadow:0 0 0 1px var(--coral), 0 8px 30px -12px rgba(255,90,60,0.5);}
+.switch-btn.active .amt{color:var(--coral);}
+.switch-btn.active .lbl{color:var(--ink-dim);}
+
+/* equalizer visual */
+.eq-wrap{
+  border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);
+  padding:26px 26px 20px;
+}
+.eq-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;flex-wrap:wrap;gap:8px;}
+.eq-head h3{margin:0;font-size:14px;font-weight:600;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.06em;}
+.eq-head .eq-note{font-size:12.5px;color:var(--ink-faint);}
+.eq-bars{display:flex;align-items:flex-end;gap:6px;height:180px;padding:0 2px;}
+.eq-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px;min-width:0;}
+.eq-bar{
+  width:100%;max-width:34px;border-radius:5px 5px 3px 3px;
+  transition:height .5s cubic-bezier(.2,.8,.2,1), background .3s;
+  background:var(--violet);
+}
+.eq-bar.tier2{background:var(--mint);}
+.eq-bar.retarget{background:var(--amber);}
+.eq-col .eq-country{font-size:11px;color:var(--ink-dim);text-align:center;line-height:1.25;white-space:nowrap;}
+.eq-col .eq-pct{font-size:10.5px;color:var(--ink-faint);font-family:'JetBrains Mono',monospace;}
+.eq-legend{display:flex;gap:18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;}
+.eq-legend span{font-size:12px;color:var(--ink-dim);display:flex;align-items:center;gap:6px;}
+.eq-legend i{width:9px;height:9px;border-radius:3px;display:inline-block;}
+
+/* sections */
+section{margin-top:78px;}
+.section-head{margin-bottom:28px;}
+.section-num{font-family:'JetBrains Mono',monospace;color:var(--coral);font-size:12.5px;letter-spacing:0.08em;margin-bottom:8px;}
+.section-head h2{font-size:26px;margin:0 0 10px;font-weight:600;letter-spacing:-0.01em;}
+.section-head p{color:var(--ink-dim);font-size:15px;line-height:1.6;max-width:640px;margin:0;}
+
+/* assumption cards */
+.assump-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.acard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.acard .k{font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;}
+.acard .v{font-size:17px;font-weight:600;line-height:1.35;font-family:'Space Grotesk',sans-serif;}
+.acard .v.small{font-size:14px;font-weight:500;font-family:'Inter',sans-serif;color:var(--ink);}
+.acard.accent{border-color:var(--coral);background:linear-gradient(160deg,rgba(255,90,60,0.08),var(--surface));}
+.acard.accent .v{color:var(--coral);}
+
+/* geo logic callout */
+.logic-card{
+  background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px 26px;display:flex;gap:20px;align-items:flex-start;
+}
+.logic-card .badge{
+  flex-shrink:0;width:52px;height:52px;border-radius:12px;
+  background:linear-gradient(135deg,var(--coral),var(--violet));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;
+}
+.logic-card p{margin:0;line-height:1.65;font-size:15px;color:var(--ink);}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);}
+table{width:100%;border-collapse:collapse;min-width:640px;}
+thead th{
+  text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;
+  color:var(--ink-faint);font-weight:600;padding:14px 16px;border-bottom:1px solid var(--border);
+  white-space:nowrap;background:var(--surface-alt);
+}
+tbody td{padding:13px 16px;font-size:13.5px;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:rgba(255,255,255,0.02);}
+td.num,th.num{text-align:right;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600;}
+.pill.t1{background:var(--violet-dim);color:var(--violet);}
+.pill.t2{background:var(--mint-dim);color:var(--mint);}
+.pill.rt{background:var(--amber-dim);color:var(--amber);}
+.row-total td{font-weight:700;background:var(--surface-alt);color:var(--ink);border-top:1px solid var(--border);}
+.row-total td.num{color:var(--coral);}
+
+/* comparison */
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px;}
+.compare-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px 22px 18px;transition:border-color .25s;
+}
+.compare-card.is-active{border-color:var(--coral);}
+.compare-card .cc-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
+.compare-card .cc-amt{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;}
+.compare-card .cc-roas{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mint);}
+.cc-metric{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--border);font-size:13px;}
+.cc-metric:first-of-type{border-top:none;}
+.cc-metric .cc-lbl{color:var(--ink-dim);}
+.cc-metric .cc-val{font-family:'JetBrains Mono',monospace;color:var(--ink);}
+
+.chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
+.chart-wrap h3{margin:0 0 20px;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-dim);font-weight:600;}
+
+/* testing principles */
+.principles{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;}
+.principles li{
+  display:flex;gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;font-size:13.5px;line-height:1.55;color:var(--ink-dim);
+}
+.principles li .num{color:var(--coral);font-family:'JetBrains Mono',monospace;font-weight:600;flex-shrink:0;}
+
+/* mediaplan header row */
+.mp-topline{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:22px;}
+.mp-targets{display:flex;gap:10px;flex-wrap:wrap;}
+.mp-target{
+  background:var(--surface);border:1px solid var(--border);border-radius:9px;
+  padding:9px 14px;font-size:12.5px;
+}
+.mp-target .t-lbl{color:var(--ink-faint);margin-right:6px;}
+.mp-target .t-val{font-family:'JetBrains Mono',monospace;color:var(--coral);font-weight:600;}
+
+/* footer */
+footer{margin-top:100px;padding-top:28px;border-top:1px solid var(--border);}
+.legend-strip{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px;}
+.legend-strip span{font-size:12.5px;color:var(--ink-dim);display:flex;align-items:center;gap:7px;}
+.legend-strip i{width:10px;height:10px;border-radius:3px;}
+footer p{font-size:12px;color:var(--ink-faint);line-height:1.7;max-width:760px;margin:6px 0;}
+
+@media(max-width:820px){
+  .assump-grid{grid-template-columns:repeat(2,1fr);}
+  .compare-grid{grid-template-columns:1fr;}
+}
+@media(max-width:560px){
+  .assump-grid{grid-template-columns:1fr;}
+  .switcher{flex-direction:column;}
+  .switch-btn{width:100%;text-align:left;}
+  .eq-bars{overflow-x:auto;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h2l2-7 3 14 3-11 2 4h4" stroke="#0D0D12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="brand-name">ClipChat.ai</div><div class="brand-tag">Meta Ads · Медиаплан</div></div>
+    </div>
+    <div class="topbar-right">Facebook + Instagram · Advantage+</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">3 сценария бюджета</div>
+    <h1>Медиаплан на <em>Meta Ads</em><br>для AI‑генератора клипов</h1>
+    <p class="lead">ClipChat.ai превращает трек из Suno, Udio или обычный MP3 в готовый музыкальный клип примерно за 30 минут. План покрывает три уровня месячного бюджета — €3 000, €10 000 и €50 000 — с гео‑приоритизацией Tier1/Tier2 и целью Purchase.</p>
+
+    <div class="switcher" id="switcher"></div>
+
+    <div class="eq-wrap">
+      <div class="eq-head">
+        <h3>Распределение бюджета по странам</h3>
+        <div class="eq-note" id="eqNote">—</div>
+      </div>
+      <div class="eq-bars" id="eqBars"></div>
+      <div class="eq-legend">
+        <span><i style="background:var(--violet)"></i>Tier 1</span>
+        <span><i style="background:var(--mint)"></i>Tier 2</span>
+        <span><i style="background:var(--amber)"></i>Ретаргетинг</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="assumptions">
+    <div class="section-head">
+      <div class="section-num">01 · Вводные</div>
+      <h2>Бриф кампании</h2>
+      <p>Продукт, целевое действие и ориентиры эффективности, единые для всех трёх сценариев бюджета.</p>
+    </div>
+    <div class="assump-grid">
+      <div class="acard accent"><div class="k">Продукт</div><div class="v small">AI‑генератор музыкальных клипов из трека — Suno / Udio / MP3 → клип за ~30 минут</div></div>
+      <div class="acard"><div class="k">Целевое действие</div><div class="v">Purchase</div></div>
+      <div class="acard"><div class="k">Цена подписки (START)</div><div class="v">€27</div></div>
+      <div class="acard"><div class="k">Целевой CPA (блендед)</div><div class="v">€10–12</div></div>
+      <div class="acard"><div class="k">Целевой ROAS</div><div class="v">≈2.25×–2.7×</div></div>
+      <div class="acard"><div class="k">Площадка</div><div class="v small">Meta Ads — Facebook + Instagram, Advantage+ placements</div></div>
+    </div>
+  </section>
+
+  <section id="geologic">
+    <div class="section-head">
+      <div class="section-num">02 · Логика масштабирования</div>
+      <h2>Как расширяется гео‑охват</h2>
+      <p>Каждый следующий уровень бюджета добавляет страны и включает ретаргетинг — логика меняется вместе с выбранным сценарием выше.</p>
+    </div>
+    <div class="logic-card">
+      <div class="badge" id="logicBadge">€3K</div>
+      <p id="logicText">—</p>
+    </div>
+  </section>
+
+  <section id="geo">
+    <div class="section-head">
+      <div class="section-num">03 · Гео и аудитории</div>
+      <h2>Приоритизация рынков</h2>
+      <p>10 стран в двух уровнях приоритета, ориентировочный CPM в Reels/Stories и язык креативов под каждый рынок.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Гео</th><th>Tier</th><th>Язык</th><th class="num">CPM</th><th>Приоритет</th><th>Комментарий</th>
+        </tr></thead>
+        <tbody id="geoTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="audiences">
+    <div class="section-head">
+      <div class="section-num">04 · Сегменты аудиторий</div>
+      <h2>Кого таргетируем</h2>
+      <p>Четыре поведенческих сегмента, ранжированных по готовности платить и объёму сигнала для Meta.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Сегмент</th><th>Кто это</th><th>Сигналы для Meta</th><th>Тип кампании</th><th>Приоритет</th>
+        </tr></thead>
+        <tbody id="audienceTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="structure">
+    <div class="section-head">
+      <div class="section-num">05 · Структура кампаний</div>
+      <h2>CBO, ad set’ы и правила теста</h2>
+      <p>Единая структура кампаний для всех сценариев: тест Tier1, объёмный тест Tier2 и ретаргетинг с недели 2.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Кампания (CBO)</th><th>Ad Set</th><th>Аудитория</th><th>Оптимизация</th><th class="num">Бюджет/день</th>
+        </tr></thead>
+        <tbody id="structureTable"></tbody>
+      </table>
+    </div>
+    <ul class="principles" id="principlesList"></ul>
+  </section>
+
+  <section id="comparison">
+    <div class="section-head">
+      <div class="section-num">06 · Сравнение сценариев</div>
+      <h2>€3 000 vs €10 000 vs €50 000</h2>
+      <p>Показатели тянутся из моделей каждого сценария. Выбранный вверху сценарий подсвечен.</p>
+    </div>
+    <div class="compare-grid" id="compareGrid"></div>
+    <div class="chart-wrap">
+      <h3>Покупки и выручка по сценариям</h3>
+      <svg id="compareChart" viewBox="0 0 900 260" style="width:100%;height:auto;"></svg>
+    </div>
+  </section>
+
+  <section id="mediaplan">
+    <div class="section-head">
+      <div class="section-num">07 · Детальный медиаплан</div>
+      <h2>Разбивка по странам — <span id="mpTitle">€3 000</span></h2>
+      <p>Доля бюджета, прогнозные показы/клики и юнит‑экономика по каждой стране выбранного сценария.</p>
+    </div>
+    <div class="mp-topline">
+      <div class="mp-targets" id="mpTargets"></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Страна</th><th>Tier</th><th class="num">Доля</th><th class="num">Бюджет</th><th class="num">CPM</th>
+          <th class="num">Показы</th><th class="num">CTR</th><th class="num">Клики</th><th class="num">CPC</th>
+          <th class="num">CPA</th><th class="num">Покупки</th><th class="num">Выручка</th><th class="num">ROAS</th>
+        </tr></thead>
+        <tbody id="mpTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer></footer>
+
+</div>
+
+<script>
+const DATA = {
+  3000: {
+    label:"€3 000", short:"€3K", targetT1:14, targetT2:7, targetRT:9,
+    logic:"Тест: только высокоприоритетные гео (US/UK + PL/BR), без ретаргетинга — недостаточно трафика с сайта. Цель — набрать минимум 25–30 покупок на связку для статзначимости.",
+    rows:[
+      {country:"США", tier:"t1", share:0.175, budget:525, cpm:19, impr:27631.58, ctr:0.011, clicks:303.95, cpc:1.73, cpa:14, purch:37.5, rev:1012.5, roas:1.93},
+      {country:"Великобритания", tier:"t1", share:0.125, budget:375, cpm:16, impr:23437.5, ctr:0.011, clicks:257.81, cpc:1.45, cpa:14, purch:26.8, rev:723.2, roas:1.93},
+      {country:"Польша", tier:"t2", share:0.35, budget:1050, cpm:6.5, impr:161538.46, ctr:0.014, clicks:2261.54, cpc:0.46, cpa:7, purch:150, rev:4050, roas:3.86},
+      {country:"Бразилия", tier:"t2", share:0.35, budget:1050, cpm:4.5, impr:233333.33, ctr:0.014, clicks:3266.67, cpc:0.32, cpa:7, purch:150, rev:4050, roas:3.86}
+    ],
+    total:{budget:3000, impr:445940.87, clicks:6089.96, cpc:0.49, cpa:8.24, purch:364.3, rev:9835.71, roas:3.28}
+  },
+  10000: {
+    label:"€10 000", short:"€10K", targetT1:13, targetT2:7, targetRT:9,
+    logic:"Расширение: + CA/DE (Tier1), + ES/MX (Tier2), запуск ретаргетинга (10% бюджета) с недели 2. Цель — подтвердить 2–3 лучшие связки по CPA/ROAS.",
+    rows:[
+      {country:"США", tier:"t1", share:0.214, budget:2140, cpm:19, impr:112631.58, ctr:0.011, clicks:1238.95, cpc:1.73, cpa:13, purch:164.6, rev:4444.6, roas:2.08},
+      {country:"Великобритания", tier:"t1", share:0.153, budget:1530, cpm:16, impr:95625, ctr:0.011, clicks:1051.88, cpc:1.45, cpa:13, purch:117.7, rev:3177.7, roas:2.08},
+      {country:"Канада", tier:"t1", share:0.0917, budget:917, cpm:15, impr:61133.33, ctr:0.011, clicks:672.47, cpc:1.36, cpa:13, purch:70.5, rev:1904.5, roas:2.08},
+      {country:"Германия", tier:"t1", share:0.0917, budget:917, cpm:13, impr:70538.46, ctr:0.011, clicks:775.92, cpc:1.18, cpa:13, purch:70.5, rev:1904.5, roas:2.08},
+      {country:"Польша", tier:"t2", share:0.1105, budget:1105, cpm:6.5, impr:170000, ctr:0.014, clicks:2380, cpc:0.46, cpa:7, purch:157.9, rev:4262.1, roas:3.86},
+      {country:"Бразилия", tier:"t2", share:0.1105, budget:1105, cpm:4.5, impr:245555.56, ctr:0.014, clicks:3437.78, cpc:0.32, cpa:7, purch:157.9, rev:4262.1, roas:3.86},
+      {country:"Испания", tier:"t2", share:0.0737, budget:737, cpm:6.5, impr:113384.62, ctr:0.014, clicks:1587.38, cpc:0.46, cpa:7, purch:105.3, rev:2842.7, roas:3.86},
+      {country:"Мексика", tier:"t2", share:0.0549, budget:549, cpm:5.5, impr:99818.18, ctr:0.014, clicks:1397.45, cpc:0.39, cpa:7, purch:78.4, rev:2117.6, roas:3.86},
+      {country:"Ретаргетинг", tier:"rt", share:0.1, budget:1000, cpm:null, impr:null, ctr:null, clicks:null, cpc:null, cpa:9, purch:111.1, rev:3000, roas:3}
+    ],
+    total:{budget:10000, impr:968686.73, clicks:12541.83, cpc:0.80, cpa:9.67, purch:1033.9, rev:27915.96, roas:2.79}
+  },
+  50000: {
+    label:"€50 000", short:"€50K", targetT1:13, targetT2:6.5, targetRT:9,
+    logic:"Масштабирование: полный гео‑охват (+AU, +IT), доля ретаргетинга растёт до 15%. Бюджет наращивается на связках с CPA ≤ €12 при ≥15 покупках.",
+    rows:[
+      {country:"США", tier:"t1", share:0.21, budget:10500, cpm:19, impr:552631.58, ctr:0.011, clicks:6078.95, cpc:1.73, cpa:13, purch:807.7, rev:21807.7, roas:2.08},
+      {country:"Великобритания", tier:"t1", share:0.15, budget:7500, cpm:16, impr:468750, ctr:0.011, clicks:5156.25, cpc:1.45, cpa:13, purch:576.9, rev:15576.9, roas:2.08},
+      {country:"Канада", tier:"t1", share:0.09, budget:4500, cpm:15, impr:300000, ctr:0.011, clicks:3300, cpc:1.36, cpa:13, purch:346.2, rev:9346.2, roas:2.08},
+      {country:"Германия", tier:"t1", share:0.09, budget:4500, cpm:13, impr:346153.85, ctr:0.011, clicks:3807.69, cpc:1.18, cpa:13, purch:346.2, rev:9346.2, roas:2.08},
+      {country:"Австралия", tier:"t1", share:0.06, budget:3000, cpm:15, impr:200000, ctr:0.011, clicks:2200, cpc:1.36, cpa:13, purch:230.8, rev:6230.8, roas:2.08},
+      {country:"Польша", tier:"t2", share:0.075, budget:3750, cpm:6.5, impr:576923.08, ctr:0.014, clicks:8076.92, cpc:0.46, cpa:6.5, purch:576.9, rev:15576.9, roas:4.15},
+      {country:"Бразилия", tier:"t2", share:0.075, budget:3750, cpm:4.5, impr:833333.33, ctr:0.014, clicks:11666.67, cpc:0.32, cpa:6.5, purch:576.9, rev:15576.9, roas:4.15},
+      {country:"Испания", tier:"t2", share:0.05, budget:2500, cpm:6.5, impr:384615.38, ctr:0.014, clicks:5384.62, cpc:0.46, cpa:6.5, purch:384.6, rev:10384.6, roas:4.15},
+      {country:"Мексика", tier:"t2", share:0.0375, budget:1875, cpm:5.5, impr:340909.09, ctr:0.014, clicks:4772.73, cpc:0.39, cpa:6.5, purch:288.5, rev:7788.5, roas:4.15},
+      {country:"Италия", tier:"t2", share:0.0125, budget:625, cpm:7.5, impr:83333.33, ctr:0.014, clicks:1166.67, cpc:0.54, cpa:6.5, purch:96.2, rev:2596.2, roas:4.15},
+      {country:"Ретаргетинг", tier:"rt", share:0.15, budget:7500, cpm:null, impr:null, ctr:null, clicks:null, cpc:null, cpa:9, purch:833.3, rev:22500, roas:3}
+    ],
+    total:{budget:50000, impr:4086649.64, clicks:51610.49, cpc:0.97, cpa:9.87, purch:5064.1, rev:136730.77, roas:2.73}
+  }
+};
+
+const GEO = [
+  {geo:"США", tier:"t1", lang:"EN", cpm:"$16–22", prio:"Высокий", note:"Основной рынок платящих музыкантов/криейторов, конкурентный CPM"},
+  {geo:"Великобритания", tier:"t1", lang:"EN", cpm:"$14–18", prio:"Высокий", note:"Сильная сцена независимых артистов, ниже конкуренция чем US"},
+  {geo:"Канада", tier:"t1", lang:"EN", cpm:"$13–17", prio:"Средний", note:"Хорошая покупательная способность, меньший объём аудитории"},
+  {geo:"Германия", tier:"t1", lang:"DE", cpm:"$11–15", prio:"Средний", note:"Можно тестировать нативный оффер"},
+  {geo:"Австралия", tier:"t1", lang:"EN", cpm:"$13–17", prio:"Низкий", note:"Добавить при масштабировании"},
+  {geo:"Польша", tier:"t2", lang:"PL", cpm:"$5–8", prio:"Высокий", note:"Есть локализация, низкий CPM, активное AI/бит-комьюнити"},
+  {geo:"Бразилия", tier:"t2", lang:"PT-BR", cpm:"$3–6", prio:"Высокий", note:"Огромная аудитория музыкантов/beatmakers"},
+  {geo:"Испания", tier:"t2", lang:"ES", cpm:"$5–8", prio:"Средний", note:"Есть локализация es-ES"},
+  {geo:"Мексика", tier:"t2", lang:"ES", cpm:"$4–7", prio:"Средний", note:"Крупный рынок независимой музыки, доступный CPM"},
+  {geo:"Италия", tier:"t2", lang:"IT", cpm:"$6–9", prio:"Низкий", note:"Добавить как контрольную точку"}
+];
+
+const AUD = [
+  {seg:"Контент‑криейторы", who:"TikTok/Reels/YouTube Shorts авторы", signals:"TikTok, Reels, CapCut, Content creator", type:"Advantage+ / broad + LAL", prio:"Высокий"},
+  {seg:"Артисты и лейблы", who:"Независимые музыканты, инди‑лейблы", signals:"DistroKid, Suno AI, Udio, Spotify for Artists", type:"Interest-based + LAL", prio:"Высокий"},
+  {seg:"Продюсеры и битмейкеры", who:"Делают биты, продают на маркетплейсах", signals:"BeatStars, Airbit, FL Studio, Ableton", type:"Interest-based, узкий", prio:"Средний"},
+  {seg:"AI‑энтузиасты", who:"Тестируют новые AI‑сервисы первыми", signals:"Midjourney, Runway, Suno AI", type:"Broad + Advantage+", prio:"Средний / выс. в Tier2"}
+];
+
+const STRUCT = [
+  {cmp:"CMP1 — Tier1 Broad Test", as:"AS1 — Advantage+ Audience", aud:"Broad, сигнал через пиксель", opt:"Purchase", bud:"€25–35"},
+  {cmp:"CMP1 — Tier1 Broad Test", as:"AS2 — Content creators", aud:"TikTok, Reels, CapCut", opt:"Purchase / LPV fallback", bud:"€25–35"},
+  {cmp:"CMP1 — Tier1 Broad Test", as:"AS3 — Artists & labels", aud:"Suno AI, DistroKid, Spotify", opt:"Purchase / LPV fallback", bud:"€25–35"},
+  {cmp:"CMP2 — Tier2 Volume Test", as:"AS4 — Advantage+ Audience", aud:"Broad, объём для обучения", opt:"Purchase", bud:"€15–20"},
+  {cmp:"CMP2 — Tier2 Volume Test", as:"AS5 — Producers & beatmakers", aud:"BeatStars, FL Studio, Splice", opt:"Purchase", bud:"€15–20"},
+  {cmp:"CMP3 — Retargeting (нед. 2)", as:"AS6 — Сайт‑визитёры 14д / VV 75%", aud:"Не завершившие Purchase", opt:"Purchase", bud:"€10–15"}
+];
+
+const PRINCIPLES = [
+  "Старт на CBO с равным сплитом бюджета между ad set — даём алгоритму 3–5 дней на обучение перед выводами.",
+  "Если объёма Purchase недостаточно — временно оптимизируемся на Landing Page View / Initiate Checkout, затем переключаем на Purchase.",
+  "Решение по остановке/масштабированию — не раньше 50–100 показов на человека и минимум 3 дней активности ad set.",
+  "Победившие связки (CPA ≤ €12 при ≥15 покупках) — кандидаты на увеличение бюджета на фазе 2.",
+  "Проигравшие связки (CPA > €18 при статзначимом объёме) — отключаем и заменяем на новую гипотезу."
+];
+
+function fmtEUR(n){ return "€" + Math.round(n).toLocaleString('en-US'); }
+function fmtNum(n){ return Math.round(n).toLocaleString('en-US'); }
+function fmtPct(n){ return (n*100).toFixed(1)+"%"; }
+function dash(v, fn){ return (v===null||v===undefined) ? "—" : fn(v); }
+
+let current = 3000;
+
+function buildSwitcher(){
+  const wrap = document.getElementById('switcher');
+  wrap.innerHTML = "";
+  Object.keys(DATA).forEach(key=>{
+    const d = DATA[key];
+    const btn = document.createElement('button');
+    btn.className = 'switch-btn' + (Number(key)===current ? ' active' : '');
+    btn.innerHTML = `<span class="amt">${d.label}</span><span class="lbl">в месяц</span>`;
+    btn.onclick = ()=>{ current = Number(key); render(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function buildEqualizer(){
+  const d = DATA[current];
+  const bars = document.getElementById('eqBars');
+  bars.innerHTML = "";
+  const maxShare = Math.max(...d.rows.map(r=>r.share));
+  d.rows.forEach(r=>{
+    const col = document.createElement('div');
+    col.className = 'eq-col';
+    const barCls = r.tier==='t1' ? '' : (r.tier==='t2' ? 'tier2' : 'retarget');
+    const h = Math.max(6, (r.share/maxShare)*150);
+    col.innerHTML = `
+      <div class="eq-pct">${fmtPct(r.share)}</div>
+      <div class="eq-bar ${barCls}" style="height:${h}px"></div>
+      <div class="eq-country">${r.country}</div>`;
+    bars.appendChild(col);
+  });
+  document.getElementById('eqNote').textContent = `Бюджет ${d.label}/мес · ${d.rows.length} направлений`;
+}
+
+function buildLogic(){
+  const d = DATA[current];
+  document.getElementById('logicBadge').textContent = d.short;
+  document.getElementById('logicText').textContent = d.logic;
+}
+
+function buildGeoTable(){
+  const tbody = document.getElementById('geoTable');
+  tbody.innerHTML = GEO.map(g=>`
+    <tr>
+      <td>${g.geo}</td>
+      <td><span class="pill ${g.tier}">${g.tier==='t1'?'Tier 1':'Tier 2'}</span></td>
+      <td>${g.lang}</td>
+      <td class="num">${g.cpm}</td>
+      <td>${g.prio}</td>
+      <td style="white-space:normal;min-width:220px;color:var(--ink-dim)">${g.note}</td>
+    </tr>`).join("");
+}
+
+function buildAudienceTable(){
+  const tbody = document.getElementById('audienceTable');
+  tbody.innerHTML = AUD.map(a=>`
+    <tr>
+      <td><strong>${a.seg}</strong></td>
+      <td style="white-space:normal;min-width:200px;color:var(--ink-dim)">${a.who}</td>
+      <td style="white-space:normal;min-width:200px;color:var(--ink-dim)">${a.signals}</td>
+      <td>${a.type}</td>
+      <td>${a.prio}</td>
+    </tr>`).join("");
+}
+
+function buildStructureTable(){
+  const tbody = document.getElementById('structureTable');
+  tbody.innerHTML = STRUCT.map(s=>`
+    <tr>
+      <td>${s.cmp}</td>
+      <td>${s.as}</td>
+      <td style="white-space:normal;min-width:180px;color:var(--ink-dim)">${s.aud}</td>
+      <td>${s.opt}</td>
+      <td class="num">${s.bud}</td>
+    </tr>`).join("");
+  document.getElementById('principlesList').innerHTML = PRINCIPLES.map((p,i)=>`
+    <li><span class="num">${String(i+1).padStart(2,'0')}</span><span>${p}</span></li>`).join("");
+}
+
+function buildCompare(){
+  const grid = document.getElementById('compareGrid');
+  grid.innerHTML = Object.keys(DATA).map(key=>{
+    const d = DATA[key];
+    const active = Number(key)===current ? ' is-active' : '';
+    return `
+      <div class="compare-card${active}">
+        <div class="cc-head"><div class="cc-amt">${d.label}</div><div class="cc-roas">${d.total.roas.toFixed(2)}×</div></div>
+        <div class="cc-metric"><span class="cc-lbl">Показы</span><span class="cc-val">${fmtNum(d.total.impr)}</span></div>
+        <div class="cc-metric"><span class="cc-lbl">Клики</span><span class="cc-val">${fmtNum(d.total.clicks)}</span></div>
+        <div class="cc-metric"><span class="cc-lbl">Средний CPA</span><span class="cc-val">${fmtEUR(d.total.cpa)}</span></div>
+        <div class="cc-metric"><span class="cc-lbl">Покупки</span><span class="cc-val">${d.total.purch.toFixed(1)}</span></div>
+        <div class="cc-metric"><span class="cc-lbl">Выручка</span><span class="cc-val">${fmtEUR(d.total.rev)}</span></div>
+        <div class="cc-metric"><span class="cc-lbl">Чистый результат</span><span class="cc-val">${fmtEUR(d.total.rev-d.total.budget)}</span></div>
+      </div>`;
+  }).join("");
+  buildChart();
+}
+
+function buildChart(){
+  const svg = document.getElementById('compareChart');
+  const keys = Object.keys(DATA);
+  const maxRev = Math.max(...keys.map(k=>DATA[k].total.rev));
+  const w = 900, h = 260, padL = 60, padB = 40, padT = 20;
+  const chartW = w - padL - 40, chartH = h - padB - padT;
+  const groupW = chartW / keys.length;
+  let bars = "";
+  keys.forEach((key, i)=>{
+    const d = DATA[key];
+    const cx = padL + i*groupW + groupW/2;
+    const revH = (d.total.rev/maxRev) * chartH;
+    const purchH = (d.total.purch/DATA[50000].total.purch) * chartH * 0.55;
+    const active = Number(key)===current;
+    const revColor = active ? "var(--coral)" : "rgba(255,90,60,0.35)";
+    const purchColor = active ? "var(--violet)" : "rgba(140,123,255,0.35)";
+    const bw = 46;
+    bars += `
+      <rect x="${cx-bw-4}" y="${padT+chartH-revH}" width="${bw}" height="${revH}" rx="4" fill="${revColor}"/>
+      <rect x="${cx+4}" y="${padT+chartH-purchH}" width="${bw}" height="${purchH}" rx="4" fill="${purchColor}"/>
+      <text x="${cx}" y="${h-14}" text-anchor="middle" fill="#9A96AC" font-size="12" font-family="Inter,sans-serif">${d.label}</text>
+      <text x="${cx-bw-4+bw/2}" y="${padT+chartH-revH-8}" text-anchor="middle" fill="#F3F1EA" font-size="11" font-family="JetBrains Mono,monospace">${fmtEUR(d.total.rev)}</text>
+      <text x="${cx+4+bw/2}" y="${padT+chartH-purchH-8}" text-anchor="middle" fill="#F3F1EA" font-size="11" font-family="JetBrains Mono,monospace">${Math.round(d.total.purch)}</text>
+    `;
+  });
+  svg.innerHTML = `
+    <line x1="${padL}" y1="${padT+chartH}" x2="${w-40}" y2="${padT+chartH}" stroke="#2A2A36"/>
+    ${bars}
+    <g transform="translate(${padL},${padT-6})">
+      <rect x="0" y="-10" width="10" height="10" rx="2" fill="var(--coral)"/>
+      <text x="16" y="-1" fill="#9A96AC" font-size="11" font-family="Inter,sans-serif">Выручка, €</text>
+      <rect x="120" y="-10" width="10" height="10" rx="2" fill="var(--violet)"/>
+      <text x="136" y="-1" fill="#9A96AC" font-size="11" font-family="Inter,sans-serif">Покупки</text>
+    </g>
+  `;
+}
+
+function buildMediaplan(){
+  const d = DATA[current];
+  document.getElementById('mpTitle').textContent = d.label;
+  document.getElementById('mpTargets').innerHTML = `
+    <div class="mp-target"><span class="t-lbl">Целевой CPA Tier1</span><span class="t-val">${fmtEUR(d.targetT1)}</span></div>
+    <div class="mp-target"><span class="t-lbl">Целевой CPA Tier2</span><span class="t-val">${fmtEUR(d.targetT2)}</span></div>
+    <div class="mp-target"><span class="t-lbl">Целевой CPA Retargeting</span><span class="t-val">${fmtEUR(d.targetRT)}</span></div>
+    <div class="mp-target"><span class="t-lbl">Цена подписки</span><span class="t-val">€27</span></div>
+  `;
+  const tbody = document.getElementById('mpTable');
+  const tierLabel = t => t==='t1' ? '<span class="pill t1">Tier 1</span>' : (t==='t2' ? '<span class="pill t2">Tier 2</span>' : '<span class="pill rt">Retarget</span>');
+  tbody.innerHTML = d.rows.map(r=>`
+    <tr>
+      <td>${r.country}</td>
+      <td>${tierLabel(r.tier)}</td>
+      <td class="num">${fmtPct(r.share)}</td>
+      <td class="num">${fmtEUR(r.budget)}</td>
+      <td class="num">${dash(r.cpm, v=>"€"+v.toFixed(1))}</td>
+      <td class="num">${dash(r.impr, fmtNum)}</td>
+      <td class="num">${dash(r.ctr, fmtPct)}</td>
+      <td class="num">${dash(r.clicks, fmtNum)}</td>
+      <td class="num">${dash(r.cpc, v=>"€"+v.toFixed(2))}</td>
+      <td class="num">€${r.cpa.toFixed(2)}</td>
+      <td class="num">${r.purch.toFixed(1)}</td>
+      <td class="num">${fmtEUR(r.rev)}</td>
+      <td class="num">${r.roas.toFixed(2)}×</td>
+    </tr>`).join("") + `
+    <tr class="row-total">
+      <td>ИТОГО</td><td></td><td class="num">100%</td>
+      <td class="num">${fmtEUR(d.total.budget)}</td><td></td>
+      <td class="num">${fmtNum(d.total.impr)}</td><td></td>
+      <td class="num">${fmtNum(d.total.clicks)}</td>
+      <td class="num">€${d.total.cpc.toFixed(2)}</td>
+      <td class="num">€${d.total.cpa.toFixed(2)}</td>
+      <td class="num">${d.total.purch.toFixed(1)}</td>
+      <td class="num">${fmtEUR(d.total.rev)}</td>
+      <td class="num">${d.total.roas.toFixed(2)}×</td>
+    </tr>`;
+}
+
+function render(){
+  buildSwitcher();
+  buildEqualizer();
+  buildLogic();
+  buildCompare();
+  buildMediaplan();
+}
+
+buildGeoTable();
+buildAudienceTable();
+buildStructureTable();
+render();
+</script>
+</body>
+</html>
